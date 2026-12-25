@@ -3,6 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0f766e">
 <title>Anitrav</title>
+  <link rel="manifest" href="manifest.json">
 <style>
 body{font-family:Arial;background:#eef7f5;margin:0;padding:16px}
 .card{background:#fff;border-radius:16px;padding:16px;max-width:480px;margin:auto}
@@ -42,4 +43,5 @@ if(!kursi||!nama.value||!tgl.value)return alert("Lengkapi tanggal, kursi, dan na
 let teks=`Halo Anitrav, saya mau pesan travel%0ANama: ${nama.value}%0ARute: ${rute.value}%0ATanggal: ${tgl.value}%0AKursi: Nomor ${kursi}%0AJemput di: ${jemput.value}%0ATujuan: ${tujuan.value}%0APembayaran: ${bayar.value}%0ATotal: Rp130.000`;
 location.href="https://wa.me/6285657432470?text="+teks;
 }
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
