@@ -1,47 +1,68 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0f766e">
-<title>Anitrav</title>
-  <link rel="manifest" href="manifest.json">
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANITRAV - Travel</title>
 <style>
-body{font-family:Arial;background:#eef7f5;margin:0;padding:16px}
-.card{background:#fff;border-radius:16px;padding:16px;max-width:480px;margin:auto}
-h1{color:#0f766e;margin:0}
-button{width:100%;padding:14px;border:0;border-radius:12px;background:#0f766e;color:#fff;font-size:16px}
-input,select{width:100%;padding:12px;margin:6px 0 12px;box-sizing:border-box}
-.seats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
-.seat{padding:14px;background:#ccfbf1;border-radius:10px;text-align:center;cursor:pointer}
-.seat.pilih{background:#0f766e;color:#fff}
-</style></head><body><div class="card">
-<h1>Anitrav</h1>
-<p>Travel Sinjai ⇄ Makassar • Sigra • Door to Door</p>
-<label>Rute</label>
-<select id="rute">
-<option>Sinjai ke Makassar - 09.00 pagi</option>
-<option>Makassar ke Sinjai - 19.00 malam</option>
+body{font-family:Arial;background:#eef3f8;margin:0;padding:20px}
+.box{max-width:500px;margin:auto;background:white;padding:20px;border-radius:15px}
+h1{text-align:center;color:#075e54}
+input,select,button{width:100%;padding:12px;margin:8px 0;box-sizing:border-box}
+button{background:#25D366;color:white;border:0;font-size:18px;border-radius:10px}
+#total{font-weight:bold;text-align:center}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>🚐 ANITRAV</h1>
+<p style="text-align:center">Travel Bulupoddo - Makassar</p>
+<input id="nama" placeholder="Nama">
+<input id="hp" placeholder="Nomor HP / WhatsApp">
+<label>Jemput</label>
+<select id="jemput" onchange="hitung()">
+<option value="130000">Bulupoddo</option>
+<option value="150000">Sinjai</option>
+<option value="100000">Bantaeng</option>
 </select>
-<label>Tanggal</label><input type="date" id="tgl">
-<label>Pilih Kursi (Rp130.000/orang)</label>
-<div class="seats" id="seats"></div>
-<label>Nama</label><input id="nama" placeholder="Nama penumpang">
-<label>Alamat Jemput</label><input id="jemput" placeholder="Alamat lengkap">
-<label>Alamat Tujuan</label><input id="tujuan" placeholder="Alamat lengkap">
-<label>Pembayaran</label>
-<select id="bayar"><option>Tunai ke sopir</option><option>Transfer</option></select>
-<button onclick="pesan()">Pesan Sekarang via WhatsApp</button>
-</div><script>
-let kursi="";
-for(let i=1;i<=8;i++){
-let d=document.createElement("div");
-d.className="seat";d.textContent=i;
-d.onclick=()=>{document.querySelectorAll(".seat").forEach(x=>x.classList.remove("pilih"));d.classList.add("pilih");kursi=i};
-seats.appendChild(d);
+<label>Tujuan</label>
+<select id="tujuan">
+<option>Makassar</option>
+<option>Bulupoddo</option>
+<option>Sinjai</option>
+</select>
+<input id="tanggal" type="date">
+<input id="penumpang" type="number" value="1" min="1" onchange="hitung()">
+<div id="total"></div>
+<button onclick="pesan()">Pesan via WhatsApp</button>
+</div>
+<script>
+function rupiah(n){return "Rp"+n.toLocaleString("id-ID");}
+function hitung(){
+let harga=+document.getElementById("jemput").value;
+let orang=+document.getElementById("penumpang").value||1;
+document.getElementById("total").innerText="Total: "+rupiah(harga*orang);
 }
 function pesan(){
-if(!kursi||!nama.value||!tgl.value)return alert("Lengkapi tanggal, kursi, dan nama dulu ya");
-let teks=`Halo Anitrav, saya mau pesan travel%0ANama: ${nama.value}%0ARute: ${rute.value}%0ATanggal: ${tgl.value}%0AKursi: Nomor ${kursi}%0AJemput di: ${jemput.value}%0ATujuan: ${tujuan.value}%0APembayaran: ${bayar.value}%0ATotal: Rp130.000`;
-location.href="https://wa.me/6285657432470?text="+teks;
+let nama=document.getElementById("nama").value;
+let hp=document.getElementById("hp").value;
+let jemput=document.getElementById("jemput");
+let tujuan=document.getElementById("tujuan").value;
+let tanggal=document.getElementById("tanggal").value;
+let orang=+document.getElementById("penumpang").value||1;
+let total=+jemput.value*orang;
+let teks=encodeURIComponent(
+"Halo ANITRAV, saya mau pesan travel.\n"+
+"Nama: "+nama+"\n"+
+"HP: "+hp+"\n"+
+"Jemput: "+jemput.options[jemput.selectedIndex].text+"\n"+
+"Tujuan: "+tujuan+"\n"+
+"Tanggal: "+tanggal+"\n"+
+"Penumpang: "+orang+"\n"+
+"Total: "+rupiah(total));
+location.href="whatsapp://send?phone=6285657432470&text="+teks;
 }
-  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
-</script></body></html>
+hitung();
+</script>
+</body>
+</html>
