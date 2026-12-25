@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f766e">
+<title>Anitrav</title>
+<style>
+body{font-family:Arial;background:#eef7f5;margin:0;padding:16px}
+.card{background:#fff;border-radius:16px;padding:16px;max-width:480px;margin:auto}
+h1{color:#0f766e;margin:0}
+button{width:100%;padding:14px;border:0;border-radius:12px;background:#0f766e;color:#fff;font-size:16px}
+input,select{width:100%;padding:12px;margin:6px 0 12px;box-sizing:border-box}
+.seats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.seat{padding:14px;background:#ccfbf1;border-radius:10px;text-align:center;cursor:pointer}
+.seat.pilih{background:#0f766e;color:#fff}
+</style></head><body><div class="card">
+<h1>Anitrav</h1>
+<p>Travel Sinjai ⇄ Makassar • Sigra • Door to Door</p>
+<label>Rute</label>
+<select id="rute">
+<option>Sinjai ke Makassar - 09.00 pagi</option>
+<option>Makassar ke Sinjai - 19.00 malam</option>
+</select>
+<label>Tanggal</label><input type="date" id="tgl">
+<label>Pilih Kursi (Rp130.000/orang)</label>
+<div class="seats" id="seats"></div>
+<label>Nama</label><input id="nama" placeholder="Nama penumpang">
+<label>Alamat Jemput</label><input id="jemput" placeholder="Alamat lengkap">
+<label>Alamat Tujuan</label><input id="tujuan" placeholder="Alamat lengkap">
+<label>Pembayaran</label>
+<select id="bayar"><option>Tunai ke sopir</option><option>Transfer</option></select>
+<button onclick="pesan()">Pesan Sekarang via WhatsApp</button>
+</div><script>
+let kursi="";
+for(let i=1;i<=8;i++){
+let d=document.createElement("div");
+d.className="seat";d.textContent=i;
+d.onclick=()=>{document.querySelectorAll(".seat").forEach(x=>x.classList.remove("pilih"));d.classList.add("pilih");kursi=i};
+seats.appendChild(d);
+}
+function pesan(){
+if(!kursi||!nama.value||!tgl.value)return alert("Lengkapi tanggal, kursi, dan nama dulu ya");
+let teks=`Halo Anitrav, saya mau pesan travel%0ANama: ${nama.value}%0ARute: ${rute.value}%0ATanggal: ${tgl.value}%0AKursi: Nomor ${kursi}%0AJemput di: ${jemput.value}%0ATujuan: ${tujuan.value}%0APembayaran: ${bayar.value}%0ATotal: Rp130.000`;
+location.href="https://wa.me/6285657432470?text="+teks;
+}
+</script></body></html>
