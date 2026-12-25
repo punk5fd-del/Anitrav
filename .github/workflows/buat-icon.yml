@@ -1,0 +1,26 @@
+name: Buat Icon
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  icon:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - run: |
+          python3 - << 'PY'
+          from PIL import Image, ImageDraw, ImageFont
+          for s in (512,192):
+              im=Image.new('RGB',(s,s),(15,118,110)); d=ImageDraw.Draw(im)
+              d.ellipse([s*0.12,s*0.12,s*0.88,s*0.88],fill=(255,255,255))
+              f=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',int(s*0.52))
+              d.text((s/2,s/2),'A',font=f,fill=(15,118,110),anchor='mm')
+              im.save(f'icon-{s}.png')
+          PY
+      - run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add icon-192.png icon-512.png
+          git diff --cached --quiet || git commit -m "Tambah icon Anitrav"
+          git push
